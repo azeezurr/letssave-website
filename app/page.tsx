@@ -8,6 +8,7 @@ import HowItWorks from '@/components/HowItWorks';
 import InteractivePrototype, { PrototypeTab } from '@/components/InteractivePrototype';
 import DeploymentSolutions from '@/components/DeploymentSolutions';
 import PaperlessArchivingSection from '@/components/PaperlessArchivingSection';
+import DmsHighlightsSection from '@/components/DmsHighlightsSection';
 import Testimonials from '@/components/Testimonials';
 import KnowledgeCenter from '@/components/KnowledgeCenter';
 import MarketingShell from '@/components/marketing/MarketingShell';
@@ -34,29 +35,20 @@ export default function LandingPage() {
   return (
     <MarketingShell>
     <div className="min-h-screen bg-white text-slate-900 overflow-x-hidden selection:bg-teal-100 selection:text-teal-900 font-sans">
-      {/* Hero Section with Vyaptax-Style Radial Background */}
+      {/* Hero Section */}
       <section className="relative pt-32 sm:pt-40 pb-16 px-4 sm:px-6 lg:px-8 overflow-hidden vyap-radial-bg bg-gradient-to-b from-teal-50/30 via-white to-slate-50/40">
         <div className="max-w-6xl mx-auto text-center space-y-7">
-          {/* Executive Tagline Pill */}
-          <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-teal-50 border border-teal-200 text-teal-800 text-xs sm:text-sm font-bold shadow-2xs font-heading">
-            <span className="flex h-2 w-2 relative">
-              <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-teal-400 opacity-75"></span>
-              <span className="relative inline-flex rounded-full h-2 w-2 bg-teal-600"></span>
-            </span>
-            <span>Enterprise DMS, Long-Term Archiving & Paperless Transformation</span>
-          </div>
-
           {/* Master Headline */}
           <h1 className="text-4xl sm:text-6xl md:text-7xl font-black text-slate-900 tracking-tight leading-[1.08] font-heading">
             Complete Document Lifecycle,<br />
-            <span className="text-transparent bg-clip-text bg-gradient-to-r from-teal-800 via-teal-700 to-teal-900">
+            <span className="text-teal-800">
               Compliant Archiving & Sovereign AI
             </span>
           </h1>
 
           {/* Subheading */}
           <p className="max-w-3xl mx-auto text-base sm:text-xl text-slate-600 font-normal leading-relaxed">
-            Eliminate physical paper silos, automate case approvals with visual BPM, enforce SEC 17a-4 compliant long-term archiving, and protect intellectual property with dynamic watermarked viewing.
+            Eliminate paper silos, connect SAP S/4HANA &amp; ECC via aqilink (ArchiveLink &amp; CMIS 1.1), automate parallel BPM workflows, enforce WORM archiving, and run MCP-native AI locally on Ollama.
           </p>
 
           {/* Primary Action Buttons */}
@@ -70,11 +62,11 @@ export default function LandingPage() {
             </button>
 
             <button
-              onClick={() => scrollToSection('archiving-paperless')}
+              onClick={() => scrollToSection('dms-highlights')}
               className="w-full sm:w-auto px-7 py-4 bg-white text-slate-800 border border-slate-200 hover:bg-slate-50 rounded-xl font-bold text-sm sm:text-base transition-all flex items-center justify-center gap-2 shadow-2xs font-heading"
             >
               <Archive size={18} className="text-teal-700" />
-              <span>Explore Archiving & Paperless</span>
+              <span>Explore DMS-Q1 Capabilities</span>
             </button>
             <Link
               href="/dashboard"
@@ -84,19 +76,21 @@ export default function LandingPage() {
             </Link>
           </div>
           <p className="text-sm text-slate-500">
-            <Link href="/solutions" className="font-bold text-teal-800 hover:underline">Browse every capability</Link>
+            <Link href="/solutions" className="font-bold text-teal-800 hover:underline">Browse all 24 capabilities</Link>
             <span aria-hidden="true"> · </span>
-            <Link href="/pricing" className="font-bold text-teal-800 hover:underline">Compare evaluations</Link>
+            <Link href="/pricing" className="font-bold text-teal-800 hover:underline">Plans from $10/user/month</Link>
+            <span aria-hidden="true"> · </span>
+            <Link href="/solutions/sap-aqilink" className="font-bold text-teal-800 hover:underline">SAP aqilink</Link>
           </p>
 
-          {/* Vyaptax-Style Trust Counters Bar */}
+          {/* Trust Counters Bar */}
           <div className="pt-8 max-w-4xl mx-auto">
             <div className="grid grid-cols-2 md:grid-cols-4 gap-4 p-5 rounded-2xl bg-white border border-slate-200/90 shadow-xs">
               {[
-                { label: 'Documents Managed', val: '10M+', sub: 'Indexed & Archived' },
-                { label: 'SLA Compliance Rate', val: '99.4%', sub: 'Zero Missed Deadlines' },
-                { label: 'Statutory Compliance', val: '100%', sub: 'SOC2, HIPAA & SEC 17a-4' },
-                { label: 'Deployment Options', val: 'Flexible', sub: 'Cloud, On-Prem & Air-Gapped' }
+                { label: 'Core Capabilities', val: '24+', sub: 'DMS, Cases, BPM & AI' },
+                { label: 'UI Locales Built-In', val: '12', sub: 'EN, AR, HI, ES, JA, ZH+' },
+                { label: 'SAP Protocols', val: '2', sub: 'ArchiveLink 7.00 & CMIS 1.1' },
+                { label: 'Deployment Freedom', val: '3 Ways', sub: 'Cloud, Docker/K8s, Air-Gap' }
               ].map((stat, sIdx) => (
                 <div key={sIdx} className="text-center py-2 px-1 border-r last:border-r-0 border-slate-100">
                   <p className="text-2xl sm:text-3xl font-black text-slate-900 tracking-tight font-mono font-heading">{stat.val}</p>
@@ -109,13 +103,16 @@ export default function LandingPage() {
         </div>
       </section>
 
+      {/* SECTION 0: DMS-Q1 v1.5.17 Production Differentiators */}
+      <DmsHighlightsSection />
+
       {/* SECTION 1: Dedicated Archiving & Paperless Transformation */}
       <PaperlessArchivingSection />
 
       {/* SECTION 2: How It Works (4-Step Customer Process) */}
       <HowItWorks />
 
-      {/* SECTION 3: Solution Catalog (Searchable & Categorized 16+ Features) */}
+      {/* SECTION 3: Solution Catalog (Searchable & Categorized 24 Features) */}
       <SolutionCatalog onOpenPrototypeTab={handleSelectPrototypeTab} />
 
       {/* SECTION 4: Interactive Live Prototype (The User-Requested Centerpiece) */}

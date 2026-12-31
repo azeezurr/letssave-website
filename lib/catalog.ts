@@ -31,7 +31,11 @@ export type IconName =
   | 'map-pin'
   | 'layout'
   | 'share'
-  | 'file-text';
+  | 'file-text'
+  | 'blocks'
+  | 'cpu'
+  | 'globe'
+  | 'plug';
 
 export interface Feature {
   slug: string;
@@ -282,21 +286,21 @@ export const features: Feature[] = [
     categoryLabel: 'BPM workflows',
     title: 'Visual BPM designer',
     summary:
-      'A BPMN-style canvas for approvals, timers, and conditional splits such as invoices above a threshold.',
+      'A BPMN 2.0 canvas with parallel branches, ISO-8601 timers, conditional splits, and an operations cockpit for running instances.',
     badge: 'Visual BPM',
     icon: 'workflow',
     demoTab: 'workflows',
     workspaceHref: '/workflows',
-    tags: ['workflow', 'bpm', 'designer', 'approval'],
+    tags: ['workflow', 'bpm', 'bpmn', 'parallel branches', 'timers', 'designer', 'approval'],
     outcomes: [
-      'Node canvas for tasks, gates, and timers',
-      'Conditional routing, including value thresholds',
-      'Digital sign-off gates inside the flow',
+      'Parallel approval branches running side by side',
+      'ISO-8601 duration timers with automatic resume and escalation',
+      'High-fidelity BPMN 2.0 import and live process cockpit',
     ],
     steps: [
-      { title: 'Model', detail: 'Place intake, review, approval, and archive nodes on the canvas.' },
-      { title: 'Branch', detail: 'A condition sends high-value items to finance and the rest to the manager.' },
-      { title: 'Run', detail: 'The simulator walks the path so stakeholders can see who acts next.' },
+      { title: 'Model or import', detail: 'Place tasks, parallel gateways, and ISO timers on the canvas — or import an existing BPMN 2.0 diagram.' },
+      { title: 'Branch', detail: 'Conditional splits and parallel branches route high-value items to finance, legal, and operations simultaneously.' },
+      { title: 'Run & monitor', detail: 'Track every running instance and due timer in the process cockpit with full decision history.' },
     ],
   },
   {
@@ -326,23 +330,23 @@ export const features: Feature[] = [
     slug: 'policy-lifecycle',
     category: 'governance',
     categoryLabel: 'Governance & policy',
-    title: 'Policy lifecycle & renewal tracking',
+    title: 'Policy lifecycle, version diff & evidence export',
     summary:
-      'Govern policies from draft and legal review through publication and the next annual renewal.',
+      'Govern policies from draft and legal review through publication, side-by-side version diff, annual renewal, and auditor-ready evidence export.',
     badge: 'Compliance',
     icon: 'shield',
     demoTab: 'governance',
     workspaceHref: '/governance',
-    tags: ['policy', 'governance', 'renewal', 'legal'],
+    tags: ['policy', 'governance', 'renewal', 'legal', 'version diff', 'evidence export'],
     outcomes: [
-      'Draft, legal review, and published stages',
-      'Annual renewal reminders',
-      'Legal hold that blocks deletion of the controlling policy',
+      'Enforced draft, legal review, and published lifecycle stages',
+      'Built-in version diff between policy revisions',
+      'One-click compliance evidence export and legal hold protection',
     ],
     steps: [
-      { title: 'Draft', detail: 'Owners write the policy in the vault with a classification.' },
-      { title: 'Review', detail: 'Legal must sign before the policy can be published to staff.' },
-      { title: 'Renew', detail: 'The schedule opens the next review before the current version lapses.' },
+      { title: 'Draft & submit', detail: 'Owners author the policy in the vault with effective dates and review cycles.' },
+      { title: 'Review & diff', detail: 'Legal inspects changes with side-by-side version diff before publishing to staff.' },
+      { title: 'Renew & export', detail: 'Automated renewal tasks open ahead of expiry, with evidence packs exported for audits.' },
     ],
   },
   {
@@ -552,6 +556,98 @@ export const features: Feature[] = [
       { title: 'Approve', detail: 'The decision, the person, and the time are stored with the case or the file.' },
     ],
   },
+  {
+    slug: 'sap-aqilink',
+    category: 'platform',
+    categoryLabel: 'Enterprise ERP integration',
+    title: 'SAP S/4HANA & ECC aqilink integration',
+    summary:
+      'Connect SAP GUI, Fiori, and S/4HANA Cloud directly to LetsSave via ArchiveLink (BC-CON 7.00 / 0046) and Clean Core CMIS 1.1 with zero custom Z-code.',
+    badge: 'SAP ArchiveLink',
+    icon: 'plug',
+    demoTab: 'documents',
+    workspaceHref: '/documents',
+    tags: ['sap', 'aqilink', 'archivelink', 'cmis', 's/4hana', 'ecc', 'oac0', 'erp', 'clean core'],
+    outcomes: [
+      'ArchiveLink HTTP 7.00 / 0046 content server with secKey HMAC verification',
+      'Clean Core OASIS CMIS 1.1 support (SAP_COM_0552 & SAP_COM_0204)',
+      'Instant On/Off switch, legal-hold delete protection, and dedicated Admin Cockpit',
+    ],
+    steps: [
+      { title: 'Configure OAC0 / BTP', detail: 'Register LetsSave as an HTTP Content Server in OAC0/OAC2/OAC3 or as a CMIS destination in SAP BTP.' },
+      { title: 'Verify handshake', detail: 'Run CSADMIN to confirm ArchiveLink 7.00 connectivity and enable secKey URL signing.' },
+      { title: 'Archive & govern', detail: 'SAP POs, invoices, and contracts flow into RLS-isolated tenant vaults protected by legal hold.' },
+    ],
+  },
+  {
+    slug: 'mcp-protocol',
+    category: 'ai',
+    categoryLabel: 'AI knowledge',
+    title: 'Model Context Protocol (MCP) & local Ollama AI',
+    summary:
+      'Expose document tools, resources, and prompts over standard MCP transports (HTTP POST, SSE streaming, Stdio CLI) powered by local Ollama inference by default.',
+    badge: 'MCP native',
+    icon: 'cpu',
+    demoTab: 'assistant',
+    workspaceHref: '/ai-hub',
+    tags: ['mcp', 'model context protocol', 'ollama', 'local ai', 'sovereign ai', 'sse', 'stdio', 'rag'],
+    outcomes: [
+      'Full MCP tools, resources, and prompts over HTTP, SSE, and Stdio CLI',
+      'Local Ollama inference out of the box — zero external API calls required',
+      'Permission-scoped assistant actions on cases, tasks, documents, and policies',
+    ],
+    steps: [
+      { title: 'Choose inference', detail: 'Run completely locally with Ollama or opt into cloud models when policy permits.' },
+      { title: 'Connect via MCP', detail: 'Let internal copilots and agent workflows query repository tools within user permissions.' },
+      { title: 'Act with audit', detail: 'Every retrieval, comment, priority update, and ad-hoc task is logged against the acting user.' },
+    ],
+  },
+  {
+    slug: 'plugin-studio',
+    category: 'platform',
+    categoryLabel: 'Extensibility',
+    title: 'Plugin Studio & extension framework',
+    summary:
+      'Extend document viewers, action menus, and enterprise ERP workflows using structured plugin slots and dedicated admin cockpits.',
+    badge: 'Extensible',
+    icon: 'blocks',
+    demoTab: 'documents',
+    workspaceHref: '/dashboard',
+    tags: ['plugins', 'extensions', 'sdk', 'customization', 'webhooks', 'openapi'],
+    outcomes: [
+      'Plugin Studio for managing custom extension slots and capabilities',
+      'Versioned REST API and OpenAPI specs (including dedicated Cases scope)',
+      'Clean separation between core DMS upgrades and tenant extensions',
+    ],
+    steps: [
+      { title: 'Register extension', detail: 'Declare custom panels, viewers, or action hooks through the Plugin Studio.' },
+      { title: 'Wire APIs & events', detail: 'Connect line-of-business apps via OpenAPI endpoints, webhooks, or Kafka events.' },
+      { title: 'Upgrade safely', detail: 'Keep custom integrations isolated so core platform upgrades stay smooth.' },
+    ],
+  },
+  {
+    slug: 'multi-language',
+    category: 'platform',
+    categoryLabel: 'Global readiness',
+    title: '12-language enterprise localization',
+    summary:
+      'Roll out one DMS across regional and global teams with native UI localization spanning English, Arabic, Hindi, Spanish, Japanese, Chinese, and more.',
+    badge: '12 locales',
+    icon: 'globe',
+    demoTab: 'documents',
+    workspaceHref: '/dashboard',
+    tags: ['i18n', 'multilingual', 'languages', 'localization', 'arabic', 'hindi', 'japanese', 'rtl'],
+    outcomes: [
+      '12 built-in locales including EN-US, EN-GB, AR, BN, HI, ES, JA, ZH, KN, TA, and TE',
+      'Consistent terminology across vault, cases, workflows, and governance',
+      'Region-friendly rollout for multinational and India-based enterprises',
+    ],
+    steps: [
+      { title: 'Select tenant default', detail: 'Configure your organization’s primary language and regional formats.' },
+      { title: 'Empower each user', detail: 'Team members switch into their preferred locale without altering shared records.' },
+      { title: 'Pair with multilingual OCR', detail: 'Index and search scanned records in the scripts your teams actually file.' },
+    ],
+  },
 ];
 
 export const industries: Industry[] = [
@@ -628,45 +724,45 @@ export const pricingTiers: PricingTier[] = [
     id: 'team',
     name: 'Team',
     audience: 'A single department proving the vault',
-    summary: 'Document control, search, and a secure viewer for a contained rollout.',
+    summary: 'Document control, search, and a secure viewer for a contained rollout. Plans start at $10/user/month via Stripe, Razorpay, or AWS Marketplace.',
     cta: 'Request a Team evaluation',
     includes: [
       'Departmental vault, versions, and check-out',
-      'Batch upload and OCR',
-      'Hybrid search across that space',
-      'Watermarked browser viewer',
-      'Email support during the evaluation',
+      'Batch upload and multilingual OCR',
+      'Hybrid search across that space (OpenSearch + Qdrant)',
+      'Watermarked browser viewer with audit log',
+      '12-language UI and email support',
     ],
   },
   {
     id: 'professional',
     name: 'Professional',
     audience: 'Operations that need cases and approvals',
-    summary: 'The full work system: cases, SLA clocks, visual workflows, and directory sign-on.',
+    summary: 'The full work system: cases, SLA clocks, parallel BPM workflows, governance diffs, and directory sign-on.',
     recommended: true,
     cta: 'Request a Professional evaluation',
     includes: [
       'Everything in Team',
-      'Case lifecycles and SLA escalation',
-      'Visual BPM designer and AI draft flows',
-      'Policy attestations',
-      'SSO with SAML or OpenID Connect',
-      'Named customer architect for the pilot',
+      'Case lifecycles, Kanban tracker, and SLA escalation',
+      'Visual BPMN 2.0 designer, parallel branches, and ISO timers',
+      'Policy lifecycle, version diff, attestations, and evidence export',
+      'Local Ollama AI assistant, RAG chat, and MCP tools',
+      'SSO (OIDC/SAML) and MFA (TOTP)',
     ],
   },
   {
     id: 'enterprise',
     name: 'Enterprise',
-    audience: 'Regulated and sovereign environments',
-    summary: 'Immutable archive, air-gapped deployment, and controls an examiner can follow.',
+    audience: 'Regulated, SAP, and sovereign environments',
+    summary: 'Immutable archive, SAP aqilink integration, air-gapped deployment, and controls an examiner can follow.',
     cta: 'Talk with enterprise sales',
     includes: [
       'Everything in Professional',
-      'WORM archive and legal hold',
-      'On-premises, hybrid, or air-gapped install',
-      'SCIM provisioning and classification markings',
-      'Customer-managed encryption keys',
-      'Security review package and retention workshop',
+      'WORM archive, legal hold, and ScyllaDB audit trail',
+      'SAP S/4HANA & ECC aqilink (ArchiveLink 7.00 & CMIS 1.1)',
+      'Plugin Studio & custom extension cockpits',
+      'Docker Compose, Helm chart, or air-gapped install bundle',
+      'SCIM provisioning, LDAP sync, and AWS Marketplace billing',
     ],
   },
 ];
@@ -674,15 +770,19 @@ export const pricingTiers: PricingTier[] = [
 export const comparisonRows: { label: string; team: boolean; professional: boolean; enterprise: boolean }[] = [
   { label: 'Versioned document vault', team: true, professional: true, enterprise: true },
   { label: 'OCR and batch ingestion', team: true, professional: true, enterprise: true },
-  { label: 'Hybrid search', team: true, professional: true, enterprise: true },
+  { label: 'Hybrid search (OpenSearch + Qdrant)', team: true, professional: true, enterprise: true },
   { label: 'Watermarked secure viewer', team: true, professional: true, enterprise: true },
+  { label: '12-language UI localization', team: true, professional: true, enterprise: true },
   { label: 'Cases and SLA timers', team: false, professional: true, enterprise: true },
-  { label: 'Visual BPM and AI flow draft', team: false, professional: true, enterprise: true },
-  { label: 'Policy attestations', team: false, professional: true, enterprise: true },
-  { label: 'SSO', team: false, professional: true, enterprise: true },
+  { label: 'Visual BPMN 2.0, parallel branches & ISO timers', team: false, professional: true, enterprise: true },
+  { label: 'Policy version diff, attestations & evidence export', team: false, professional: true, enterprise: true },
+  { label: 'Local Ollama AI & MCP protocol', team: false, professional: true, enterprise: true },
+  { label: 'SSO (OIDC / SAML) & MFA', team: false, professional: true, enterprise: true },
+  { label: 'SAP aqilink (ArchiveLink & CMIS 1.1)', team: false, professional: false, enterprise: true },
+  { label: 'Plugin Studio & extension cockpits', team: false, professional: false, enterprise: true },
   { label: 'SCIM and classification markings', team: false, professional: false, enterprise: true },
   { label: 'WORM archive and legal hold', team: false, professional: false, enterprise: true },
-  { label: 'Air-gapped sovereign install', team: false, professional: false, enterprise: true },
+  { label: 'Air-gapped sovereign install bundle', team: false, professional: false, enterprise: true },
 ];
 
 export const resources: ResourceArticle[] = [
@@ -691,19 +791,40 @@ export const resources: ResourceArticle[] = [
     title: 'Enterprise architecture & data model',
     category: 'Whitepaper',
     minutes: '12 min read',
-    summary: 'How LetsSave separates metadata, blobs, search, and workflow so each can scale and be audited on its own.',
+    summary: 'How DMS-Q1 separates PostgreSQL records, S3/MinIO blobs, OpenSearch, Qdrant vectors, ScyllaDB audit logs, and Kafka/Flink events so each workload scales independently.',
     sections: [
       {
         heading: 'What lives where',
-        body: 'File bytes sit in object storage under a customer-managed key. Metadata, ACLs, classifications, and retention live in the catalogue. Search keeps a text and vector index built only from records the pipeline has accepted. Workflow state is a separate log of who acted, not a column hidden on the file.',
+        body: 'PostgreSQL with row-level tenant isolation (RLS) is the system of record for documents, cases, workflows, and permissions. File bytes live in S3 or MinIO with WORM object lock. Redis handles live sessions, locks, and token revocation. OpenSearch powers full-text and faceted search, Qdrant stores vector embeddings for RAG, ScyllaDB keeps append-only audit timelines, Kafka and Flink drive domain events and SLA processing, and RabbitMQ processes async conversion, OCR, and timer jobs.',
       },
       {
         heading: 'Why the split matters',
-        body: 'An examiner can ask for the retention decision without downloading the file. A search node can be rebuilt from the catalogue. A workflow can wait on a person without locking the object store. Each store has its own backup and its own access path.',
+        body: 'An examiner can ask for the retention decision without downloading the file. A search index can be rebuilt from the database. A workflow can wait on an ISO-8601 timer or parallel branch without locking the object store. Each store has its own backup, scaling curve, and access path.',
       },
       {
-        heading: 'What we do not promise',
-        body: 'This paper describes the logical model. Physical node counts, regions, and key ceremonies are agreed in the deployment workshop for that customer. They are not identical for a private-cloud bank and an air-gapped agency.',
+        heading: 'Deployment paths',
+        body: 'Start locally with docker compose up -d. Production paths include Docker Compose with search, office, and ai profiles, a Kubernetes Helm chart, and an air-gap release bundle with local Ollama inference.',
+      },
+    ],
+  },
+  {
+    slug: 'sap-aqilink-guide',
+    title: 'SAP S/4HANA & ECC aqilink integration guide',
+    category: 'Developer Hub',
+    minutes: '10 min read',
+    summary: 'Connect SAP GUI, Fiori, and S/4HANA Public Cloud using ArchiveLink (BC-CON 7.00 / 0046) and Clean Core CMIS 1.1 with zero custom Z-code.',
+    sections: [
+      {
+        heading: 'ArchiveLink Content Server (OAC0–OAC3)',
+        body: 'Configure transaction OAC0 pointing to /api/integrations/aqilink/archivelink with protocol version 0046, link business objects such as BUS2012, BUS2014, BKPF, and DRAW in OAC3, and verify the handshake with CSADMIN. Requests are authenticated with HMAC secKey signatures.',
+      },
+      {
+        heading: 'S/4HANA Cloud CMIS 1.1',
+        body: 'For Clean Core cloud landscapes, create a BTP destination targeting /api/cmis/browser and wire communication arrangements SAP_COM_0552 (Document Management Service) and SAP_COM_0204 (Attachment Services).',
+      },
+      {
+        heading: 'Governance & Admin Cockpit',
+        body: 'An instant On/Off toggle in Settings and the dedicated Admin aqilink Cockpit (/admin/integrations/aqilink) controls access, returning HTTP 503 when disabled. Legal holds in LetsSave block SAP delete transactions automatically.',
       },
     ],
   },

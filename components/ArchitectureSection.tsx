@@ -20,80 +20,80 @@ import {
 export default function ArchitectureSection() {
   const stackItems = [
     {
-      layer: 'Frontend Tier',
+      layer: 'Frontend & API Tier',
       tech: 'Next.js 16 & React 19',
-      desc: 'App router, Turbopack, Tailwind CSS 4, and Framer Motion micro-animations.',
+      desc: 'App Router, Node.js 20+, REST OpenAPI specs, and Model Context Protocol (MCP) endpoints.',
       icon: Layers
     },
     {
       layer: 'Primary Datastore',
-      tech: 'AWS DynamoDB & PostgreSQL',
-      desc: 'High-speed multi-tenant partitioning with auxiliary relational compliance indexing.',
+      tech: 'PostgreSQL with RLS',
+      desc: 'System of record with row-level tenant isolation for documents, cases, workflows, and permissions.',
       icon: Database
     },
     {
-      layer: 'Encrypted Object Storage',
-      tech: 'AWS S3 / MinIO Object Store',
-      desc: 'KMS customer-managed keys, AES-256 GCM encryption, and immutable Glacier retention.',
+      layer: 'Object Storage & Archive',
+      tech: 'S3 / MinIO Object Lock',
+      desc: 'Encrypted file storage with WORM retention policies, legal holds, and customer-managed keys.',
       icon: Cloud
     },
     {
-      layer: 'Search & Retrieval Engine',
-      tech: 'Elasticsearch 8.x + Vector Embeddings',
-      desc: 'Sub-second hybrid full-text indexing and semantic dense vector similarity search.',
+      layer: 'Search & Vector Stores',
+      tech: 'OpenSearch + Qdrant',
+      desc: 'Full-text faceted search paired with dense vector embeddings for citation-backed RAG chat.',
       icon: Zap
     },
     {
-      layer: 'Enterprise AI Inference',
-      tech: 'AWS Bedrock & Private Ollama',
-      desc: 'Zero-retention private LLM runtime for document summarization, extraction, and RAG.',
+      layer: 'Sovereign AI Inference',
+      tech: 'Local Ollama (Cloud Optional)',
+      desc: 'Default local LLM runtime for document summaries, RAG answers, and MCP assistant tools.',
       icon: Cpu
     },
     {
-      layer: 'Rights Management',
-      tech: 'Policy Server & Dynamic Watermarking',
-      desc: 'Decoupled rights verification microservice delivering tamper-evident viewing sessions.',
+      layer: 'Events, Audit & Security',
+      tech: 'ScyllaDB, Kafka, Flink & Policy Server',
+      desc: 'Append-only audit timelines, domain event SLA processing, RabbitMQ workers, and ABAC watermarking.',
       icon: Lock
     }
   ];
 
   const deploymentModels = [
     {
-      title: 'AWS Cloud Native (CDK)',
-      badge: 'Enterprise SaaS',
-      desc: 'Fully automated AWS CDK infrastructure provisioning DynamoDB, S3, ECS Fargate, OpenSearch, and CloudFront with auto-scaling.',
-      features: ['Multi-region active-active', 'Consolidated AWS Billing', 'SOC2 Type II Assured']
+      title: 'Docker Compose (Eval & Prod)',
+      badge: 'Fastest Start',
+      desc: 'Run locally with docker compose up -d or enable production profiles for search, office conversion, and containerized Ollama AI.',
+      features: ['search / office / ai profiles', 'MinIO & PostgreSQL included', 'Built-in healthchecks']
     },
     {
-      title: 'Hybrid Docker & Kubernetes',
-      badge: 'Self-Hosted',
-      desc: 'Pre-packaged Docker Compose and Kubernetes Helm charts for deployment on private clouds, OpenShift, or on-premise hardware.',
-      features: ['MinIO S3 replacement', 'DynamoDB Local & Postgres', 'Zero cloud egress costs']
+      title: 'Kubernetes Helm Chart',
+      badge: 'Enterprise Scale',
+      desc: 'Declarative Helm chart packaged for enterprise Kubernetes, OpenShift, EKS, or AKS with separate worker scaling.',
+      features: ['Horizontal ingest scaling', 'External S3 / PostgreSQL support', 'GitOps ready']
     },
     {
-      title: 'Air-Gapped Sovereign Edition',
-      badge: 'Defense & Banking',
-      desc: 'Isolated offline deployment featuring local Ollama AI models, on-prem LDAP/Kerberos sync, and hardware security key enforcement.',
-      features: ['100% Offline execution', 'No external API calls', 'Top Secret classification']
+      title: 'Air-Gapped Release Bundle',
+      badge: 'Sovereign & Regulated',
+      desc: 'Offline bundle with local Ollama AI models, LDAP/OIDC identity, and zero runtime calls to public networks.',
+      features: ['100% offline execution', 'No external API calls', 'WORM legal hold enforcement']
     }
   ];
 
   return (
     <section id="architecture" className="py-24 px-4 sm:px-6 lg:px-8 bg-slate-900 text-white relative overflow-hidden">
       {/* Background Gradients */}
-      <div className="absolute top-0 right-0 w-96 h-96 bg-indigo-500/10 rounded-full blur-[140px] pointer-events-none" />
-      <div className="absolute bottom-0 left-0 w-96 h-96 bg-sky-500/10 rounded-full blur-[140px] pointer-events-none" />
+      <div className="absolute top-0 right-0 w-96 h-96 bg-teal-500/10 rounded-full blur-[140px] pointer-events-none" />
+      <div className="absolute bottom-0 left-0 w-96 h-96 bg-slate-700/20 rounded-full blur-[140px] pointer-events-none" />
 
       <div className="max-w-7xl mx-auto relative z-10">
         <div className="text-center max-w-3xl mx-auto mb-16 space-y-4">
-          <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-indigo-500/10 border border-indigo-400/30 text-indigo-300 text-xs font-bold uppercase tracking-wider">
+          <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-teal-500/10 border border-teal-400/30 text-teal-300 text-xs font-bold uppercase tracking-wider">
             Technical Architecture
           </div>
           <h2 className="text-3xl sm:text-5xl font-black tracking-tight text-white">
             Engineered for Million-Document Scale
           </h2>
           <p className="text-base sm:text-lg text-slate-300">
-            A battle-tested distributed architecture combining Next.js 16, AWS DynamoDB, Elasticsearch, and sovereign AI inference.
+            A multi-store distributed architecture combining Next.js 16, PostgreSQL (RLS), OpenSearch, Qdrant, ScyllaDB, and local Ollama AI.
           </p>
         </div>
 

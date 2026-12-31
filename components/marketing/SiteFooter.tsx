@@ -6,9 +6,9 @@ import { features } from '@/lib/catalog';
 import { useDemoModal } from './DemoModalProvider';
 
 const groups: { title: string; slugs: string[] }[] = [
-  { title: 'Vault & capture', slugs: ['version-control', 'folder-hierarchy', 'batch-ingestion', 'paperless-scanning', 'geo-tagging'] },
-  { title: 'Work & governance', slugs: ['case-lifecycles', 'sla-engine', 'visual-bpm', 'policy-lifecycle', 'employee-attestation'] },
-  { title: 'Intelligence & protection', slugs: ['rag-assistant', 'global-search', 'watermarked-viewer', 'worm-archiving', 'identity-scim'] },
+  { title: 'Vault & capture', slugs: ['version-control', 'folder-hierarchy', 'batch-ingestion', 'paperless-scanning', 'geo-tagging', 'multi-language'] },
+  { title: 'Work & governance', slugs: ['case-lifecycles', 'sla-engine', 'visual-bpm', 'policy-lifecycle', 'employee-attestation', 'sap-aqilink'] },
+  { title: 'Intelligence & protection', slugs: ['rag-assistant', 'mcp-protocol', 'global-search', 'watermarked-viewer', 'worm-archiving', 'plugin-studio'] },
 ];
 
 export default function SiteFooter() {

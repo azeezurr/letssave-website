@@ -9,34 +9,34 @@ export default function KnowledgeCenter() {
     {
       title: 'Enterprise Architecture & Data Model',
       category: 'Technical Whitepaper',
-      desc: 'Deep-dive into AWS DynamoDB single-table schema, S3 KMS encryption, and distributed async RabbitMQ workers.',
+      desc: 'How PostgreSQL (RLS), S3/MinIO, OpenSearch, Qdrant, ScyllaDB, Kafka/Flink, and RabbitMQ scale independently.',
       icon: Terminal,
       time: '12 min read',
       href: '/resources/architecture-data-model'
     },
     {
-      title: 'SOC2 Type II & HIPAA Compliance Blueprint',
-      category: 'Regulatory Guide',
-      desc: 'Step-by-step guidance on automated policy attestations, continuous audit logs, and employee offboarding SCIM de-provisioning.',
-      icon: Shield,
-      time: '8 min read',
-      href: '/resources/soc2-hipaa-blueprint'
+      title: 'SAP S/4HANA & ECC aqilink Guide',
+      category: 'ERP Integration',
+      desc: 'ArchiveLink 7.00 / 0046 (OAC0–OAC3, CSADMIN, secKey HMAC) and Clean Core CMIS 1.1 setup with zero custom Z-code.',
+      icon: FileCode,
+      time: '10 min read',
+      href: '/resources/sap-aqilink-guide'
     },
     {
       title: 'Visual BPM & Workflow Design Handbook',
       category: 'Practitioner Guide',
-      desc: 'How to build multi-level conditional approval chains, SLA timers, and AI-driven document extraction pipelines.',
+      desc: 'Model parallel approval branches, ISO-8601 duration timers, BPMN 2.0 imports, and AI-assisted workflows.',
       icon: BookOpen,
       time: '15 min read',
       href: '/resources/bpm-handbook'
     },
     {
-      title: 'REST API Reference & OpenAPI Specs',
-      category: 'Developer Hub',
-      desc: 'Comprehensive API documentation for document ingestion, case creation, webhook dispatches, and CMIS integrations.',
-      icon: FileCode,
-      time: 'Interactive Docs',
-      href: '/resources/api-reference'
+      title: 'SOC2 Type II & HIPAA Compliance Blueprint',
+      category: 'Regulatory Guide',
+      desc: 'Policy version diffs, automated attestations, compliance evidence exports, and SCIM de-provisioning.',
+      icon: Shield,
+      time: '8 min read',
+      href: '/resources/soc2-hipaa-blueprint'
     }
   ];
 

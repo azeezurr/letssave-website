@@ -7,7 +7,7 @@ import { comparisonRows, pricingTiers } from '@/lib/catalog';
 
 export const metadata: Metadata = {
   title: 'Pricing',
-  description: 'Team, Professional, and Enterprise evaluations. Commercial terms are quoted from volume, residency, and deployment.',
+  description: 'Team, Professional, and Enterprise plans starting at $10/user/month via AWS Marketplace, Stripe, or Razorpay.',
 };
 
 export default function PricingPage() {
@@ -15,9 +15,9 @@ export default function PricingPage() {
     <MarketingShell>
       <main className="px-4 pb-20 pt-32 sm:px-6 lg:px-8">
         <PageIntro
-          eyebrow="Evaluations"
-          title="Choose the scope. We quote the commercial terms."
-          lede="LetsSave is priced from document volume, residency, and whether the system runs in our region or yours. These tiers show what is in each evaluation, not a public rate card."
+          eyebrow="Plans & evaluations"
+          title="Plans start at $10/user/month. Enterprise terms fit your deployment."
+          lede="Start with a contained departmental rollout or deploy enterprise-wide with SAP aqilink, WORM archiving, and air-gapped sovereignty. Billing is available via AWS Marketplace, Stripe, or Razorpay."
         />
         <div className="mx-auto mt-12 grid max-w-6xl gap-5 lg:grid-cols-3">
           {pricingTiers.map((tier) => (
