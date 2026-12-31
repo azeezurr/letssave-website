@@ -1,4 +1,4 @@
-@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Outfit:wght@400;500;600;700;800;900&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Outfit:wght@500;600;700;800;900&display=swap');
 @import "tailwindcss";
 
 @theme {
@@ -17,10 +17,14 @@
   --color-teal-900: #134e4a;
   --color-teal-950: #042f2e;
 
+  --color-obsidian: #070d19;
+  --color-obsidian-soft: #0e172a;
+  --color-obsidian-line: rgba(148, 163, 184, 0.16);
+
   --color-border: #e2e8f0;
   --color-input: #e2e8f0;
   --color-ring: #0f766e;
-  --color-background: #ffffff;
+  --color-background: #f8fafc;
   --color-foreground: #0f172a;
 
   --color-primary: #0f766e;
@@ -32,13 +36,21 @@
 }
 
 @utility glass {
-  background-color: rgba(255, 255, 255, 0.85);
-  backdrop-filter: blur(12px);
-  border: 1px solid rgba(226, 232, 240, 0.8);
+  background-color: rgba(255, 255, 255, 0.88);
+  backdrop-filter: blur(16px);
+  border: 1px solid rgba(226, 232, 240, 0.85);
 }
 
 @utility vyap-radial-bg {
-  background-image: radial-gradient(ellipse 80% 60% at 50% -20%, rgba(15, 118, 110, 0.12), rgba(255, 255, 255, 0));
+  background-image:
+    radial-gradient(ellipse 75% 55% at 20% 0%, rgba(13, 148, 136, 0.24), transparent 62%),
+    radial-gradient(ellipse 60% 50% at 85% 15%, rgba(45, 212, 191, 0.12), transparent 58%);
+}
+
+@utility surface-card {
+  background: #ffffff;
+  border: 1px solid #e2e8f0;
+  box-shadow: 0 1px 2px rgba(15, 23, 42, 0.04), 0 8px 24px -12px rgba(15, 23, 42, 0.08);
 }
 
 @utility no-scrollbar {
@@ -57,9 +69,17 @@ html {
 
 body {
   color: #0f172a;
-  background-color: #ffffff;
+  background-color: #f8fafc;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
 }
 
 h1, h2, h3, h4, h5, h6 {
   font-family: var(--font-heading);
+  letter-spacing: -0.025em;
+}
+
+::selection {
+  background-color: rgba(20, 184, 166, 0.22);
+  color: #042f2e;
 }

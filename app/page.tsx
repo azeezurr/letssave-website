@@ -2,13 +2,14 @@
 
 import React, { useState } from 'react';
 import Link from 'next/link';
-import { Archive, Mail, PlayCircle } from 'lucide-react';
+import { Mail, PlayCircle } from 'lucide-react';
 import SolutionCatalog from '@/components/SolutionCatalog';
 import HowItWorks from '@/components/HowItWorks';
 import InteractivePrototype, { PrototypeTab } from '@/components/InteractivePrototype';
 import DeploymentSolutions from '@/components/DeploymentSolutions';
 import PaperlessArchivingSection from '@/components/PaperlessArchivingSection';
 import DmsHighlightsSection from '@/components/DmsHighlightsSection';
+import HeroPreviewCard from '@/components/HeroPreviewCard';
 import Testimonials from '@/components/Testimonials';
 import KnowledgeCenter from '@/components/KnowledgeCenter';
 import MarketingShell from '@/components/marketing/MarketingShell';
@@ -21,7 +22,7 @@ export default function LandingPage() {
   const scrollToSection = (id: string) => {
     const el = document.getElementById(id);
     if (el) {
-      const yOffset = -90;
+      const yOffset = -84;
       const y = el.getBoundingClientRect().top + window.pageYOffset + yOffset;
       window.scrollTo({ top: y, behavior: 'smooth' });
     }
@@ -34,71 +35,80 @@ export default function LandingPage() {
 
   return (
     <MarketingShell>
-    <div className="min-h-screen bg-white text-slate-900 overflow-x-hidden selection:bg-teal-100 selection:text-teal-900 font-sans">
-      {/* Hero Section */}
-      <section className="relative pt-32 sm:pt-40 pb-16 px-4 sm:px-6 lg:px-8 overflow-hidden vyap-radial-bg bg-gradient-to-b from-teal-50/30 via-white to-slate-50/40">
-        <div className="max-w-6xl mx-auto text-center space-y-7">
-          {/* Master Headline */}
-          <h1 className="text-4xl sm:text-6xl md:text-7xl font-black text-slate-900 tracking-tight leading-[1.08] font-heading">
-            Complete Document Lifecycle,<br />
-            <span className="text-teal-800">
-              Compliant Archiving & Sovereign AI
-            </span>
-          </h1>
+    <div className="min-h-screen overflow-x-hidden bg-[#f8fafc] font-sans text-slate-900">
+      {/* Executive Obsidian Hero */}
+      <section className="relative overflow-hidden border-b border-slate-800 bg-[#070d19] pb-16 pt-28 text-white vyap-radial-bg sm:pb-24 sm:pt-36">
+        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+          <div className="grid items-center gap-12 lg:grid-cols-12 lg:gap-10">
+            <div className="space-y-6 text-left lg:col-span-7">
+              <p className="font-mono text-xs font-semibold uppercase tracking-[0.18em] text-teal-300">
+                Enterprise DMS · Archiving · Sovereign AI
+              </p>
 
-          {/* Subheading */}
-          <p className="max-w-3xl mx-auto text-base sm:text-xl text-slate-600 font-normal leading-relaxed">
-            Eliminate paper silos, connect SAP S/4HANA &amp; ECC via aqilink (ArchiveLink &amp; CMIS 1.1), automate parallel BPM workflows, enforce WORM archiving, and run MCP-native AI locally on Ollama.
-          </p>
+              <h1 className="font-heading text-4xl font-black leading-[1.06] tracking-[-0.03em] text-white sm:text-5xl xl:text-6xl">
+                Control every record, workflow, and SAP archive from one vault.
+              </h1>
 
-          {/* Primary Action Buttons */}
-          <div className="flex flex-col sm:flex-row items-center justify-center gap-3.5 pt-2">
-            <button
-              onClick={() => scrollToSection('prototype-section')}
-              className="w-full sm:w-auto px-8 py-4 bg-teal-700 hover:bg-teal-800 text-white rounded-xl font-bold text-sm sm:text-base shadow-sm hover:shadow-md transition-all flex items-center justify-center gap-2.5 font-heading"
-            >
-              <PlayCircle size={20} className="text-teal-200" />
-              <span>Launch Live Prototype</span>
-            </button>
+              <p className="max-w-2xl text-base leading-relaxed text-slate-300 sm:text-lg">
+                Replace scattered filing systems with PostgreSQL tenant isolation, WORM legal holds, SAP aqilink (ArchiveLink &amp; CMIS 1.1), parallel BPMN 2.0 approvals, and MCP-native AI running locally on Ollama.
+              </p>
 
-            <button
-              onClick={() => scrollToSection('dms-highlights')}
-              className="w-full sm:w-auto px-7 py-4 bg-white text-slate-800 border border-slate-200 hover:bg-slate-50 rounded-xl font-bold text-sm sm:text-base transition-all flex items-center justify-center gap-2 shadow-2xs font-heading"
-            >
-              <Archive size={18} className="text-teal-700" />
-              <span>Explore DMS-Q1 Capabilities</span>
-            </button>
-            <Link
-              href="/dashboard"
-              className="w-full sm:w-auto px-7 py-4 bg-slate-900 text-white hover:bg-slate-800 rounded-xl font-bold text-sm sm:text-base transition-all flex items-center justify-center gap-2 font-heading"
-            >
-              Open the product workspace
-            </Link>
-          </div>
-          <p className="text-sm text-slate-500">
-            <Link href="/solutions" className="font-bold text-teal-800 hover:underline">Browse all 24 capabilities</Link>
-            <span aria-hidden="true"> · </span>
-            <Link href="/pricing" className="font-bold text-teal-800 hover:underline">Plans from $10/user/month</Link>
-            <span aria-hidden="true"> · </span>
-            <Link href="/solutions/sap-aqilink" className="font-bold text-teal-800 hover:underline">SAP aqilink</Link>
-          </p>
+              <div className="flex flex-col gap-3 pt-2 sm:flex-row sm:items-center">
+                <button
+                  onClick={() => openDemo()}
+                  className="inline-flex items-center justify-center gap-2 rounded-xl bg-teal-500 px-6 py-3.5 font-heading text-sm font-bold text-slate-950 shadow-lg shadow-teal-950/40 transition-colors hover:bg-teal-400 sm:text-base"
+                >
+                  <span>Schedule a live demo</span>
+                </button>
+                <button
+                  onClick={() => scrollToSection('prototype-section')}
+                  className="inline-flex items-center justify-center gap-2 rounded-xl border border-slate-700 bg-slate-900/80 px-6 py-3.5 font-heading text-sm font-bold text-white transition-colors hover:border-teal-400/50 hover:bg-slate-800 sm:text-base"
+                >
+                  <PlayCircle size={18} className="text-teal-300" />
+                  <span>Try live prototype</span>
+                </button>
+                <Link
+                  href="/dashboard"
+                  className="inline-flex items-center justify-center gap-1.5 px-3 py-2 font-heading text-sm font-semibold text-slate-300 transition-colors hover:text-teal-300"
+                >
+                  <span>Open workspace →</span>
+                </Link>
+              </div>
 
-          {/* Trust Counters Bar */}
-          <div className="pt-8 max-w-4xl mx-auto">
-            <div className="grid grid-cols-2 md:grid-cols-4 gap-4 p-5 rounded-2xl bg-white border border-slate-200/90 shadow-xs">
-              {[
-                { label: 'Core Capabilities', val: '24+', sub: 'DMS, Cases, BPM & AI' },
-                { label: 'UI Locales Built-In', val: '12', sub: 'EN, AR, HI, ES, JA, ZH+' },
-                { label: 'SAP Protocols', val: '2', sub: 'ArchiveLink 7.00 & CMIS 1.1' },
-                { label: 'Deployment Freedom', val: '3 Ways', sub: 'Cloud, Docker/K8s, Air-Gap' }
-              ].map((stat, sIdx) => (
-                <div key={sIdx} className="text-center py-2 px-1 border-r last:border-r-0 border-slate-100">
-                  <p className="text-2xl sm:text-3xl font-black text-slate-900 tracking-tight font-mono font-heading">{stat.val}</p>
-                  <p className="text-xs font-bold text-slate-700 mt-0.5">{stat.label}</p>
-                  <p className="text-[11px] text-slate-400 mt-0.5">{stat.sub}</p>
-                </div>
-              ))}
+              <div className="flex flex-wrap items-center gap-x-5 gap-y-2 pt-2 text-xs text-slate-400">
+                <Link href="/pricing" className="font-semibold text-teal-300 hover:underline">
+                  Plans from $10/user/month
+                </Link>
+                <span>·</span>
+                <Link href="/solutions/sap-aqilink" className="hover:text-white">
+                  SAP ArchiveLink 7.00 &amp; CMIS 1.1
+                </Link>
+                <span>·</span>
+                <Link href="/deployment" className="hover:text-white">
+                  Cloud, Docker, K8s &amp; Air-Gapped
+                </Link>
+              </div>
             </div>
+
+            <div className="lg:col-span-5">
+              <HeroPreviewCard />
+            </div>
+          </div>
+
+          {/* Proof bar */}
+          <div className="mt-14 grid grid-cols-2 gap-4 rounded-2xl border border-slate-800 bg-slate-900/60 p-5 backdrop-blur-sm md:grid-cols-4">
+            {[
+              { label: 'Core Capabilities', val: '24+', sub: 'DMS, Cases, BPM & AI' },
+              { label: 'Built-In Locales', val: '12', sub: 'EN, AR, HI, ES, JA, ZH+' },
+              { label: 'SAP Protocols', val: '2', sub: 'ArchiveLink & CMIS 1.1' },
+              { label: 'Deployment Paths', val: '3', sub: 'Cloud, Docker/K8s, Air-Gap' },
+            ].map((stat) => (
+              <div key={stat.label} className="border-r border-slate-800/80 px-2 py-1 text-center last:border-r-0 md:text-left">
+                <p className="font-heading text-2xl font-black tracking-tight text-white sm:text-3xl">{stat.val}</p>
+                <p className="mt-0.5 text-xs font-bold text-teal-300">{stat.label}</p>
+                <p className="mt-0.5 text-[11px] text-slate-400">{stat.sub}</p>
+              </div>
+            ))}
           </div>
         </div>
       </section>

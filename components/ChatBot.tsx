@@ -111,45 +111,45 @@ export default function ChatBot() {
     };
 
     return (
-        <div className="fixed bottom-6 right-6 z-[150] flex flex-col items-end">
+        <div className="fixed bottom-5 right-5 z-[150] flex flex-col items-end">
             {isOpen && (
-                <div className="bg-white rounded-3xl shadow-2xl border border-slate-200 w-96 mb-4 overflow-hidden animate-in slide-in-from-bottom-5 fade-in duration-200 flex flex-col h-[600px]">
+                <div className="mb-3 flex h-[540px] w-[360px] max-w-[calc(100vw-2.5rem)] flex-col overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-2xl">
                     {/* Header */}
-                    <div className="bg-gradient-to-r from-indigo-600 to-purple-600 p-5 flex justify-between items-center text-white shrink-0">
+                    <div className="flex shrink-0 items-center justify-between border-b border-slate-800 bg-slate-950 px-5 py-4 text-white">
                         <div className="flex items-center gap-3">
-                            <div className="w-10 h-10 bg-white/20 rounded-full flex items-center justify-center">
-                                <Sparkles className="h-5 w-5" />
+                            <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-teal-600/20 text-teal-300 ring-1 ring-teal-500/30">
+                                <Sparkles className="h-4 w-4" />
                             </div>
                             <div>
-                                <h3 className="font-bold text-lg">LetsSave AI</h3>
-                                <p className="text-xs text-indigo-100">Always here to help</p>
+                                <h3 className="font-heading text-sm font-bold leading-tight">LetsSave Assistant</h3>
+                                <p className="text-[11px] text-slate-400">DMS-Q1 v1.5.17 product guide</p>
                             </div>
                         </div>
                         <button
                             onClick={() => setIsOpen(false)}
-                            className="hover:bg-white/20 rounded-full p-2 transition-colors"
+                            className="rounded-lg p-1.5 text-slate-400 transition-colors hover:bg-slate-800 hover:text-white"
                             aria-label="Close Chat"
                         >
-                            <X className="h-5 w-5" />
+                            <X className="h-4 w-4" />
                         </button>
                     </div>
 
                     {/* Messages */}
-                    <div className="flex-1 overflow-y-auto p-6 space-y-4 bg-slate-50">
+                    <div className="flex-1 space-y-4 overflow-y-auto bg-slate-50 p-5">
                         {messages.map((msg) => (
-                            <div key={msg.id} className={`flex gap-3 ${msg.role === 'user' ? 'flex-row-reverse' : ''}`}>
-                                <div className={`w-8 h-8 rounded-full flex-shrink-0 flex items-center justify-center ${msg.role === 'assistant'
-                                        ? 'bg-gradient-to-br from-indigo-500 to-purple-500 text-white'
-                                        : 'bg-slate-300 text-slate-700'
+                            <div key={msg.id} className={`flex gap-2.5 ${msg.role === 'user' ? 'flex-row-reverse' : ''}`}>
+                                <div className={`flex h-7 w-7 shrink-0 items-center justify-center rounded-lg ${msg.role === 'assistant'
+                                        ? 'bg-teal-700 text-white'
+                                        : 'bg-slate-200 text-slate-700'
                                     }`}>
-                                    {msg.role === 'assistant' ? <Sparkles className="h-4 w-4" /> : <span className="text-xs font-bold">You</span>}
+                                    {msg.role === 'assistant' ? <Sparkles className="h-3.5 w-3.5" /> : <span className="text-[10px] font-bold">You</span>}
                                 </div>
-                                <div className={`max-w-[75%] rounded-2xl px-4 py-3 ${msg.role === 'user'
-                                        ? 'bg-indigo-600 text-white rounded-br-none'
-                                        : 'bg-white border border-slate-200 text-slate-800 rounded-bl-none shadow-sm'
+                                <div className={`max-w-[78%] rounded-2xl px-3.5 py-2.5 ${msg.role === 'user'
+                                        ? 'rounded-br-sm bg-slate-900 text-white'
+                                        : 'rounded-bl-sm border border-slate-200 bg-white text-slate-800 shadow-2xs'
                                     }`}>
-                                    <p className="whitespace-pre-wrap text-sm leading-relaxed">{msg.text}</p>
-                                    <p className={`text-[10px] mt-2 ${msg.role === 'user' ? 'text-indigo-200' : 'text-slate-400'}`}>
+                                    <p className="whitespace-pre-wrap text-xs leading-relaxed sm:text-[13px]">{msg.text}</p>
+                                    <p className={`mt-1.5 text-[10px] ${msg.role === 'user' ? 'text-slate-400' : 'text-slate-400'}`}>
                                         {msg.timestamp.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })}
                                     </p>
                                 </div>
@@ -160,14 +160,14 @@ export default function ChatBot() {
 
                     {/* Quick Actions */}
                     {showQuickActions && (
-                        <div className="px-6 pb-4 pt-2 bg-slate-50 border-t border-slate-200 shrink-0">
-                            <p className="text-xs text-slate-500 font-semibold mb-3">Quick actions:</p>
-                            <div className="grid grid-cols-2 gap-2">
+                        <div className="shrink-0 border-t border-slate-200 bg-slate-50 px-5 pb-3.5 pt-2.5">
+                            <p className="mb-2 text-[11px] font-semibold uppercase tracking-wider text-slate-500">Quick actions</p>
+                            <div className="grid grid-cols-2 gap-1.5">
                                 {quickActions.map((action) => (
                                     <button
                                         key={action.value}
                                         onClick={() => handleQuickAction(action.value)}
-                                        className="px-3 py-2 bg-white border border-slate-200 rounded-xl text-xs font-medium text-slate-700 hover:bg-indigo-50 hover:border-indigo-300 hover:text-indigo-700 transition-all"
+                                        className="rounded-lg border border-slate-200 bg-white px-2.5 py-2 text-left text-[11px] font-semibold text-slate-700 transition-colors hover:border-teal-400 hover:bg-teal-50 hover:text-teal-900"
                                     >
                                         {action.label}
                                     </button>
@@ -177,21 +177,21 @@ export default function ChatBot() {
                     )}
 
                     {/* Input */}
-                    <form onSubmit={handleSend} className="p-4 bg-white border-t border-slate-200 flex gap-3 shrink-0">
+                    <form onSubmit={handleSend} className="flex shrink-0 gap-2 border-t border-slate-200 bg-white p-3.5">
                         <input
                             type="text"
                             value={inputValue}
                             onChange={(e) => setInputValue(e.target.value)}
-                            placeholder="Ask me anything..."
-                            className="flex-1 px-4 py-3 bg-slate-100 border-none rounded-2xl text-sm focus:ring-2 focus:ring-indigo-500 outline-none"
+                            placeholder="Ask about DMS-Q1..."
+                            className="flex-1 rounded-xl border border-slate-200 bg-slate-50 px-3.5 py-2.5 text-xs text-slate-900 outline-none transition-colors focus:border-teal-600 focus:bg-white focus:ring-2 focus:ring-teal-100"
                         />
                         <button
                             type="submit"
                             disabled={!inputValue.trim()}
-                            className="p-3 rounded-2xl bg-indigo-600 text-white hover:bg-indigo-700 disabled:bg-slate-300 disabled:cursor-not-allowed transition-colors"
+                            className="rounded-xl bg-teal-700 p-2.5 text-white transition-colors hover:bg-teal-800 disabled:cursor-not-allowed disabled:bg-slate-300"
                             aria-label="Send Message"
                         >
-                            <Send className="h-5 w-5" />
+                            <Send className="h-4 w-4" />
                         </button>
                     </form>
                 </div>
@@ -200,12 +200,12 @@ export default function ChatBot() {
             {/* Toggle Button */}
             <button
                 onClick={() => setIsOpen(!isOpen)}
-                className="bg-gradient-to-r from-indigo-600 to-purple-600 text-white p-5 rounded-full shadow-2xl hover:shadow-3xl hover:scale-110 transition-all border-4 border-white"
+                className="relative flex h-12 w-12 items-center justify-center rounded-full border border-teal-400/30 bg-slate-900 text-white shadow-lg transition-all hover:scale-105 hover:bg-teal-800"
                 aria-label="Toggle Chat"
             >
-                {isOpen ? <X className="h-7 w-7" /> : <MessageCircle className="h-7 w-7" />}
+                {isOpen ? <X className="h-5 w-5" /> : <MessageCircle className="h-5 w-5" />}
                 {!isOpen && (
-                    <span className="absolute -top-1 -right-1 w-4 h-4 bg-green-500 rounded-full border-2 border-white animate-pulse"></span>
+                    <span className="absolute right-0.5 top-0.5 h-2.5 w-2.5 rounded-full border-2 border-slate-900 bg-teal-400" />
                 )}
             </button>
         </div>

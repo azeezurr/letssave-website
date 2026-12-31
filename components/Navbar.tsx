@@ -35,31 +35,33 @@ export default function Navbar({ onOpenDemoModal }: NavbarProps) {
 
   const itemClass = (href: string) =>
     cn(
-      'rounded-lg px-3 py-2 text-sm font-semibold transition',
+      'whitespace-nowrap rounded-lg px-2.5 py-2 text-sm font-semibold transition-colors',
       pathname === href || pathname.startsWith(`${href}/`)
         ? 'bg-teal-50 text-teal-800'
-        : 'text-slate-700 hover:bg-slate-50 hover:text-teal-800'
+        : 'text-slate-600 hover:bg-slate-100 hover:text-slate-900'
     );
 
   return (
     <header
       className={cn(
-        'fixed inset-x-0 top-0 z-50 border-b transition-all',
-        scrolled ? 'border-slate-200 bg-white/95 py-2.5 shadow-sm backdrop-blur-md' : 'border-slate-100 bg-white/90 py-3.5 backdrop-blur-sm'
+        'fixed inset-x-0 top-0 z-50 border-b transition-all duration-200',
+        scrolled
+          ? 'border-slate-200/90 bg-white/95 py-2.5 shadow-sm backdrop-blur-md'
+          : 'border-slate-200/60 bg-white/90 py-3 backdrop-blur-md'
       )}
     >
-      <div className="mx-auto flex max-w-7xl items-center justify-between gap-3 px-4 sm:px-6 lg:px-8">
-        <Link href="/" className="flex min-w-0 items-center gap-3">
-          <span className="rounded-2xl border border-slate-200 bg-white p-1 shadow-sm">
-            <Image src="/letssave-logo.jpg" alt="" width={180} height={72} className="h-11 w-auto rounded-xl object-contain sm:h-12" />
+      <div className="mx-auto flex max-w-7xl items-center justify-between gap-4 px-4 sm:px-6 lg:px-8">
+        <Link href="/" className="flex shrink-0 items-center gap-2.5">
+          <span className="rounded-xl border border-slate-200 bg-white p-0.5 shadow-2xs">
+            <Image src="/letssave-logo.jpg" alt="LetsSave" width={144} height={58} className="h-9 w-auto rounded-lg object-contain sm:h-10" />
           </span>
           <span className="min-w-0">
-            <span className="block font-heading text-lg font-black leading-none text-slate-900 sm:text-xl">LetsSave</span>
-            <span className="mt-1 hidden text-[11px] text-slate-500 sm:block">Document management & archiving</span>
+            <span className="block font-heading text-lg font-black leading-none tracking-tight text-slate-900">LetsSave</span>
+            <span className="mt-0.5 hidden whitespace-nowrap text-[10px] font-semibold uppercase tracking-[0.12em] text-teal-700 sm:block">Enterprise DMS</span>
           </span>
         </Link>
 
-        <nav className="hidden items-center xl:flex" aria-label="Primary">
+        <nav className="hidden items-center gap-0.5 xl:flex" aria-label="Primary">
           {primaryLinks.map((link) => (
             <Link key={link.href} href={link.href} className={itemClass(link.href)} onClick={closeMenu}>
               {link.label}
@@ -67,17 +69,27 @@ export default function Navbar({ onOpenDemoModal }: NavbarProps) {
           ))}
         </nav>
 
-        <div className="hidden items-center gap-2 md:flex">
-          <Link href="/demo" className="inline-flex items-center gap-2 rounded-xl border border-teal-200 bg-teal-50 px-3 py-2 text-sm font-bold text-teal-800 hover:bg-teal-100">
-            <PlayCircle size={16} aria-hidden="true" />
-            Live prototype
+        <div className="hidden shrink-0 items-center gap-2 md:flex">
+          <Link
+            href="/demo"
+            className="inline-flex shrink-0 items-center gap-1.5 whitespace-nowrap rounded-lg border border-teal-200 bg-teal-50 px-3 py-2 text-xs font-bold text-teal-800 transition-colors hover:bg-teal-100"
+          >
+            <PlayCircle size={15} aria-hidden="true" />
+            <span>Live demo</span>
           </Link>
-          <Link href="/dashboard" className="hidden rounded-xl px-3 py-2 text-sm font-bold text-slate-700 hover:bg-slate-50 lg:inline">
+          <Link
+            href="/dashboard"
+            className="hidden shrink-0 whitespace-nowrap rounded-lg px-2.5 py-2 text-xs font-bold text-slate-700 transition-colors hover:bg-slate-100 hover:text-slate-900 lg:inline-flex"
+          >
             Workspace
           </Link>
-          <button type="button" onClick={onOpenDemoModal} className="inline-flex items-center gap-2 rounded-xl bg-teal-700 px-4 py-2.5 text-sm font-bold text-white hover:bg-teal-800">
-            Consultation
-            <ArrowRight size={15} aria-hidden="true" />
+          <button
+            type="button"
+            onClick={onOpenDemoModal}
+            className="inline-flex shrink-0 items-center gap-1.5 whitespace-nowrap rounded-lg bg-slate-900 px-3.5 py-2 text-xs font-bold text-white shadow-xs transition-colors hover:bg-teal-800"
+          >
+            <span>Book demo</span>
+            <ArrowRight size={14} aria-hidden="true" />
           </button>
         </div>
 
